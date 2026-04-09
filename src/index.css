@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+  html,
+  body,
+  #root {
+    @apply h-full m-0 p-0;
+    font-family: "Inter", sans-serif;
+  }
+
+  body {
+    @apply bg-gray-50;
+  }
+}
+
+@layer components {
+  .calendar-card {
+    @apply bg-white rounded-lg shadow-md p-6 transition-all duration-300;
+  }
+}
+
+/* Animation utilities */
+@keyframes slideInNext {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInPrev {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pageFlip {
+  from {
+    opacity: 1;
+    transform: perspective(1000px) rotateY(0deg);
+  }
+  50% {
+    opacity: 0.3;
+    transform: perspective(1000px) rotateY(90deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1000px) rotateY(0deg);
+  }
+}
+
+.animate-slide-in-next {
+  animation: slideInNext 0.4s ease-out;
+}
+
+.animate-slide-in-prev {
+  animation: slideInPrev 0.4s ease-out;
+}
+
+.animate-page-flip {
+  animation: pageFlip 0.6s ease-in-out;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus styles for accessibility */
+@layer components {
+  .focus-visible-ring {
+    @apply outline-none ring-2 ring-offset-2;
+  }
+}
+
+/* Responsive typography */
+@media (max-width: 640px) {
+  body {
+    @apply text-sm;
+  }
+}
